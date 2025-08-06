@@ -1,0 +1,163 @@
+/*
+Consider a system where you have a Structure that may be of different types (HomeStructure, VillaStructure, MobileHomeStructure, PoolStructure, GardenStructure, StatueStructure) — where a certain structure may have sub-structures.
+- Some structures can be occupied, and others cannot. Structures that can be occupied are referred to as Occupiable.
+- Some structures are fixed, and some can be moved. Structures that can be moved are referred to as Movable.
+
+Homes, Villas, Pools, and Gardens are Occupiable but not Movable.
+Mobile Homes are Occupiable and Movable
+Statues are not Occupiable but are Movable.
+
+
+A Structure is owned by a StructureOwner which may be a HumanStructureOwner or a CompanyStructureOwner. The Structure holds a variable that associates the structure owner with it, and uses generics for that association.
+
+A HumanStructureManager holds a list of Structure of a generic type that extends HumanStructureOwner.
+
+*/
+
+import java.util.ArrayList;
+import java.uril.List;
+
+
+public interface Occupiable{
+    void occupy();
+}
+public interface Movable{
+    void move();
+}
+
+public  abstract class StructureOwner{
+    private String name;
+    public StructureOwner(String name)
+    {
+        this.name = name;
+    }
+    public String getName()
+    {
+        return this.name;
+    }
+} 
+
+public HumanStructureOwner extends StructureOwner
+{
+    public HumanStructureOwner(String name)
+    {
+        super(name);
+    }
+    
+}
+
+public CompanyStructureOwner extends StructureOwner
+{
+    public CompanyStructureOwner(String name)
+    {
+        super(name);
+    }
+}
+
+public abstract class Structure<T extends StructureOwner>{
+    
+    protected T owner;
+    
+    public Structure( T owner)
+    {
+        this.owner = owner;
+    }
+    public T getOwner()
+    {
+        return owner; 
+    }
+    public void setOwner(T owner)
+    {
+        this.owner = owner;
+    }
+}
+
+public class HomeStructure extends Structure<T extends HumanStructureOwner> implements  Occupiable
+{
+    public HomeStructure(HumanStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void occupy(){
+        System.out.println("Home is occuped");
+    }
+}
+
+public class VillaStructure extends Structure<T extends HumanStructureOwner> implements  Occupiable
+{
+    public VillaStructure(HumanStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void occupy(){
+        System.out.println("Vilaa is occuped");
+    }
+}
+
+public class MobileHomeStructure extends Structure<T extends HumanStructureOwner> implements  Occupiable,Movable
+{
+    public MobileHomeStructure(HumanStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void occupy(){
+        System.out.println("Mobile Home is occuped");
+    }
+    @Override 
+    public void move(){
+        System.out.println("Mobile Home is moved");
+    }
+}
+
+public class PoolsStructure extends Structure<T extends CompanyStructureOwner> implements  Occupiable
+{
+    public PoolsStructure(CompanyStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void occupy(){
+        System.out.println("Pool is occuped");
+    }
+}
+
+public class GardensStructure extends Structure<T extends CompanyStructureOwner> implements  Occupiable
+{
+    public GardensStructure(CompanyStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void occupy(){
+        System.out.println("Garden is occuped");
+    }
+}
+
+public class StatueStructure extends Structure<T extends CompanyStructureOwner> implements  Movable
+{
+    public StatueStructure(CompanyStructureOwner owner)
+    {
+        super(owner);
+    }
+    @Override 
+    public void move(){
+        System.out.println("Statue is moved");
+    }
+}
+
+
+public class HumenStractureManager<T extends Structure<HumanStructureOwner>>{
+    private List<T>  structures = new ArrayList<>();
+    
+    public void addStracture(T structure)
+    {
+        structures.add(structure);
+    }
+    
+    public List<T> getStracture(){
+        return  structures;
+    } 
+}
